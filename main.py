@@ -327,11 +327,11 @@ def draw_mug(cv):
     # Foam ring, then the crooked heart poured into it.
     cv.ellipse(700, 684, 126, 36, COFFEE_LIGHT, 0.5)
     cv.ellipse(812, 696, 24, 8, FOAM, 0.16)
-    draw_heart(cv, 690, 686, 0.95, -0.24)
+    draw_heart(cv, 690, 684, 0.95, -0.28)
 
 
 def draw_heart(cv, cx, cy, scale, angle):
-    """Two uneven lobes and a long point, sheared and tipped over on purpose."""
+    """A badly poured heart: one lobe squashed flat, the other ballooned, tip bent."""
     ca, sa = math.cos(angle), math.sin(angle)
     squash = 0.62
 
@@ -340,16 +340,17 @@ def draw_heart(cv, cx, cy, scale, angle):
         px, py = x * scale, y * scale * squash
         return (cx + px * ca - py * sa, cy + px * sa + py * ca)
 
-    lobes = ((-27.0, -30.0, 34.0), (29.0, -38.0, 31.0))
-    tip = (place(-58.0, -20.0), place(60.0, -30.0), place(2.0, 78.0))
+    lobes = ((-32.0, -24.0, 44.0, 44.0), (32.0, -30.0, 36.0, 36.0))
+    tip = (place(-62.0, -12.0), place(66.0, -22.0), place(0.0, 74.0))
 
     for grow, color, alpha in ((5.0, (96, 60, 36), 0.32), (0.0, FOAM, 1.0)):
-        for lx, ly, lr in lobes:
+        for lx, ly, rx, ry in lobes:
             px, py = place(lx, ly)
-            cv.ellipse(px, py, (lr + grow) * scale, (lr + grow) * scale * squash, color, alpha, angle)
+            cv.ellipse(px, py, (rx + grow) * scale, (ry + grow) * scale * squash, color, alpha, angle)
         cv.polygon(tip, color, alpha)
-    hl = place(-34.0, -46.0)
-    cv.ellipse(hl[0], hl[1], 11, 6, (255, 255, 255), 0.5, angle)
+
+    hl = place(-36.0, -34.0)
+    cv.ellipse(hl[0], hl[1], 10, 5, (255, 255, 255), 0.5, angle)
 
 
 def draw_milk(cv):
